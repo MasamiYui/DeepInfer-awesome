@@ -1,0 +1,175 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 650" width="1120" height="650">
+  <defs>
+    <linearGradient id="bg3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#EFF6FF"/>
+    </linearGradient>
+    <linearGradient id="hBlue" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
+    </linearGradient>
+    <linearGradient id="hTeal" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0D9488"/>
+      <stop offset="100%" stop-color="#0F766E"/>
+    </linearGradient>
+    <linearGradient id="hPurple" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#7C3AED"/>
+      <stop offset="100%" stop-color="#5B21B6"/>
+    </linearGradient>
+    <filter id="sh3" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#0F172A" flood-opacity="0.09"/>
+    </filter>
+    <marker id="arr3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7C3AED"/>
+    </marker>
+  </defs>
+
+  <style>
+    .t-title { font-family: 'PingFang SC', 'Microsoft YaHei', 'Inter', sans-serif; font-size: 22px; font-weight: 800; fill: #0F172A; }
+    .t-sub { font-family: 'PingFang SC', 'Microsoft YaHei', 'Inter', sans-serif; font-size: 13px; fill: #475569; }
+    .t-hdr { font-family: 'PingFang SC', 'Microsoft YaHei', 'Inter', sans-serif; font-size: 14px; font-weight: 800; fill: #FFFFFF; }
+    .t-lbl { font-family: 'PingFang SC', 'Microsoft YaHei', 'Inter', sans-serif; font-size: 12px; font-weight: 700; fill: #1E293B; }
+    .t-sm { font-family: 'PingFang SC', 'Microsoft YaHei', 'Inter', sans-serif; font-size: 11px; fill: #475569; }
+    .t-w { font-family: 'Inter', 'PingFang SC', sans-serif; font-size: 11px; font-weight: 700; fill: #FFFFFF; }
+    .t-code { font-family: 'SFMono-Regular', 'Menlo', monospace; font-size: 10.5px; font-weight: 600; fill: #1E293B; }
+  </style>
+
+  <rect width="1120" height="650" rx="18" fill="url(#bg3)"/>
+
+  <text x="560" y="38" text-anchor="middle" class="t-title">显存布局全景：Paged KV、StateBlock 与 YOCO 有界重放</text>
+  <text x="560" y="60" text-anchor="middle" class="t-sub">字节级紧凑排布 + C2 压缩 + 仅重放尾段 140 Token，把 Prefill 计算量砍掉近一半</text>
+
+  <!-- TOP LEFT CARD: gpu_blocks (Paged KV) -->
+  <g filter="url(#sh3)">
+    <rect x="28" y="78" width="522" height="252" rx="14" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="2"/>
+    <path d="M 28 92 Q 28 78 42 78 L 536 78 Q 550 78 550 92 L 550 112 L 28 112 Z" fill="url(#hBlue)"/>
+    <text x="46" y="100" class="t-hdr">① gpu_blocks — 统一扁平 uint8 Paged KV 显存池</text>
+  </g>
+
+  <text x="46" y="133" class="t-lbl">Block 0 永久保留作 Padding 哑块；有效块 [1 .. N-1]，步长按 lcm(128B, bytes/tok) 对齐</text>
+
+  <!-- Blocks strip -->
+  <rect x="46" y="144" width="66" height="44" rx="6" fill="#E2E8F0" stroke="#94A3B8" stroke-dasharray="4,2"/>
+  <text x="79" y="164" text-anchor="middle" class="t-lbl" fill="#64748B">Block 0</text>
+  <text x="79" y="179" text-anchor="middle" class="t-sm">Dummy</text>
+
+  <rect x="118" y="144" width="320" height="44" rx="6" fill="#EFF6FF" stroke="#3B82F6" stroke-width="2"/>
+  <!-- Inside Block 1 -->
+  <rect x="124" y="150" width="96" height="32" rx="5" fill="#06B6D4"/>
+  <text x="172" y="164" text-anchor="middle" class="t-w">ica_cache</text>
+  <text x="172" y="177" text-anchor="middle" class="t-w" font-size="9.5">MXFP4 68B/tok</text>
+
+  <rect x="225" y="150" width="136" height="32" rx="5" fill="#2563EB"/>
+  <text x="293" y="164" text-anchor="middle" class="t-w">ca_cache (C2 压缩)</text>
+  <text x="293" y="177" text-anchor="middle" class="t-w" font-size="9.5">Per-16 FP4 288B/tok</text>
+
+  <rect x="366" y="150" width="66" height="32" rx="5" fill="#6366F1"/>
+  <text x="399" y="164" text-anchor="middle" class="t-w">Layer k</text>
+  <text x="399" y="177" text-anchor="middle" class="t-w" font-size="9.5">共享零拷贝</text>
+
+  <rect x="444" y="144" width="90" height="44" rx="6" fill="#DBEAFE" stroke="#60A5FA"/>
+  <text x="489" y="164" text-anchor="middle" class="t-lbl" fill="#1D4ED8">Block 2..N-1</text>
+  <text x="489" y="179" text-anchor="middle" class="t-sm">128 tok/块</text>
+
+  <!-- Compression & Allocator boxes -->
+  <rect x="46" y="200" width="236" height="114" rx="10" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="58" y="220" class="t-lbl" fill="#1D4ED8">📦 低精度字节预算 (每 Token)</text>
+  <text x="58" y="240" class="t-sm">• 主 KV (<tspan class="t-code">ca_cache</tspan>): <tspan font-weight="700" fill="#2563EB">288 B</tspan> (FP4+e4m3)</text>
+  <text x="58" y="258" class="t-sm">• 索引 K (<tspan class="t-code">ica_cache</tspan>): <tspan font-weight="700" fill="#0891B2">68 B</tspan> (MXFP4)</text>
+  <text x="58" y="276" class="t-sm">• SWA KV (<tspan class="t-code">swa_cache</tspan>): <tspan font-weight="700" fill="#0D9488">528 B</tspan> (MXFP8)</text>
+  <text x="58" y="296" class="t-sm">• C2 压缩比=2 → 每块实存 64 压缩槽</text>
+
+  <rect x="294" y="200" width="240" height="114" rx="10" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="306" y="220" class="t-lbl" fill="#4338CA">🧩 块分配器与 COW</text>
+  <text x="306" y="240" class="t-sm">• <tspan class="t-code">freelist</tspan> (默认): O(1) 侵入式链表</text>
+  <text x="306" y="258" class="t-sm">• <tspan class="t-code">buddy</tspan>: 二叉伙伴合并，优先连续分配</text>
+  <text x="306" y="276" class="t-sm">• 引用计数 + <tspan class="t-code">fork_seq</tspan> 延迟写时拷贝</text>
+  <text x="306" y="296" class="t-sm">• NPU 启用 1 GiB 巨页 (<tspan class="t-code">HUGE1G_ONLY</tspan>)</text>
+
+  <!-- TOP RIGHT CARD: StateBlock -->
+  <g filter="url(#sh3)">
+    <rect x="570" y="78" width="522" height="252" rx="14" fill="#FFFFFF" stroke="#99F6E4" stroke-width="2"/>
+    <path d="M 570 92 Q 570 78 584 78 L 1078 78 Q 1092 78 1092 92 L 1092 112 L 570 112 Z" fill="url(#hTeal)"/>
+    <text x="588" y="100" class="t-hdr">② StateBlock — 每序列固定槽位（SWA 环形窗 + C2 压缩态）</text>
+  </g>
+
+  <text x="588" y="133" class="t-lbl">严格“低地址持久化、高地址可丢弃”分区：落盘仅需截取前缀 state_size_to_disk！</text>
+
+  <!-- StateBlock diagram -->
+  <rect x="588" y="144" width="252" height="58" rx="8" fill="#CCFBF1" stroke="#14B8A6" stroke-width="2"/>
+  <text x="714" y="164" text-anchor="middle" class="t-lbl" fill="#0F766E">Stored Region（持久化区）</text>
+  <text x="714" y="180" text-anchor="middle" class="t-sm">前 20 层 Encoder SWA 环形缓存</text>
+  <text x="714" y="195" text-anchor="middle" class="t-code">20 × 134 × 528B = 1,415,040 B</text>
+
+  <rect x="846" y="144" width="228" height="58" rx="8" fill="#FEF3C7" stroke="#F59E0B" stroke-width="2"/>
+  <text x="960" y="164" text-anchor="middle" class="t-lbl" fill="#B45309">Dropped Region（仅 P→D 传输）</text>
+  <text x="960" y="180" text-anchor="middle" class="t-sm">后 20 层 YOCO SWA + FP32 C2 态</text>
+  <text x="960" y="195" text-anchor="middle" class="t-code">ca_state / ica_state 边界环</text>
+
+  <!-- Store granularity & SWA rules -->
+  <rect x="588" y="214" width="486" height="100" rx="10" fill="#F0FDFA" stroke="#5EEAD4"/>
+  <text x="602" y="235" class="t-lbl" fill="#0F766E">🔄 SWA 128-Token 边界快照与跨机拉取策略</text>
+  <text x="602" y="255" class="t-sm">• 仅在 <tspan class="t-code">KVSTORE_GRAIN = 128</tspan> 整数倍处保存，预留 6 槽吸收投机回溯越界 (128+6=134 槽)</text>
+  <text x="602" y="274" class="t-sm">• SWA Cache 不进 3FS，留在宿主机内存，跨机命中通过 400G VLAN 按 Entrypoint 目录回拉</text>
+  <text x="602" y="293" class="t-sm">• 若块 KV 命中但 SWA 缺失：仅回退 1 个块 (128 tok) 有界重放 SWA，主 KV 块原样复用！</text>
+
+  <!-- BOTTOM WIDE CARD: YOCO Bounded Replay -->
+  <g filter="url(#sh3)">
+    <rect x="28" y="348" width="1064" height="278" rx="14" fill="#FFFFFF" stroke="#DDD6FE" stroke-width="2"/>
+    <path d="M 28 362 Q 28 348 42 348 L 1078 348 Q 1092 348 1092 362 L 1092 382 L 28 382 Z" fill="url(#hPurple)"/>
+    <text x="46" y="370" class="t-hdr">③ YOCO (You Only Cache Once) 40 层划分与 Decoder SWA 有界重放（compact 模式减半 Prefill 计算！）</text>
+  </g>
+
+  <!-- Encoder Half (Layers 0..19) -->
+  <rect x="46" y="400" width="318" height="206" rx="12" fill="#EFF6FF" stroke="#60A5FA" stroke-width="1.8"/>
+  <text x="205" y="422" text-anchor="middle" class="t-lbl" fill="#1D4ED8">Encoder 前 20 层（Layer 0 .. 19）</text>
+  <text x="205" y="440" text-anchor="middle" class="t-sm">处理完整 Prompt 长度 L（例：32,768 tokens）</text>
+
+  <!-- Full token bar -->
+  <rect x="64" y="454" width="282" height="32" rx="6" fill="#3B82F6"/>
+  <text x="205" y="474" text-anchor="middle" class="t-w">全部 L 个 Token 正常前向计算</text>
+
+  <rect x="64" y="498" width="282" height="44" rx="8" fill="#FFFFFF" stroke="#93C5FD"/>
+  <text x="205" y="516" text-anchor="middle" class="t-lbl" fill="#1E40AF">输出两份产物跨越 YOCO 边界：</text>
+  <text x="205" y="533" text-anchor="middle" class="t-code">① consumer_full_hidden [L, H]</text>
+
+  <rect x="64" y="550" width="282" height="42" rx="8" fill="#DBEAFE" stroke="#3B82F6"/>
+  <text x="205" y="568" text-anchor="middle" class="t-lbl" fill="#1E3A8A">② 仅保留尾段 K=140 Token 进入紧缩区</text>
+  <text x="205" y="584" text-anchor="middle" class="t-sm">140 ≥ 128 (SWA窗) + 12 (最大回溯)</text>
+
+  <!-- Arrow across boundary -->
+  <line x1="364" y1="503" x2="404" y2="503" stroke="#7C3AED" stroke-width="3" marker-end="url(#arr3)"/>
+  <text x="384" y="492" text-anchor="middle" font-size="10" font-weight="800" fill="#6D28D9" font-family="sans-serif">Layer 20</text>
+
+  <!-- Decoder Half comparison (Layers 20..39) -->
+  <rect x="410" y="400" width="664" height="206" rx="12" fill="#F5F3FF" stroke="#A78BFA" stroke-width="1.8"/>
+  <text x="742" y="422" text-anchor="middle" class="t-lbl" fill="#5B21B6">Decoder 后 20 层（YOCO Consumer，Layer 20 .. 39）：三种策略对比</text>
+
+  <!-- Option A: Naive -->
+  <text x="428" y="452" class="t-lbl" fill="#DC2626">❌ 朴素精确重算</text>
+  <rect x="556" y="436" width="380" height="24" rx="5" fill="#FEE2E2" stroke="#F87171"/>
+  <text x="746" y="452" text-anchor="middle" class="t-sm" fill="#991B1B">20 层 × 128 窗 = 需重算末尾 2,560 Tokens（昂贵！）</text>
+  <text x="950" y="452" class="t-sm" fill="#DC2626">开销大</text>
+
+  <!-- Option B: Mask mode -->
+  <text x="428" y="490" class="t-lbl" fill="#D97706">🧪 mask 模式</text>
+  <rect x="556" y="474" width="300" height="24" rx="5" fill="#E2E8F0" stroke="#94A3B8" stroke-dasharray="4,2"/>
+  <text x="706" y="490" text-anchor="middle" class="t-sm">前 L-140 行保留但 SWA 掩码全为 -1</text>
+  <rect x="860" y="474" width="76" height="24" rx="5" fill="#F59E0B"/>
+  <text x="898" y="490" text-anchor="middle" class="t-w">尾 140</text>
+  <text x="950" y="490" class="t-sm" fill="#B45309">精度对拍基准</text>
+
+  <!-- Option C: Compact mode -->
+  <text x="428" y="530" class="t-lbl" fill="#059669">⚡ compact 模式</text>
+  <rect x="556" y="514" width="300" height="26" rx="5" fill="#F1F5F9" stroke="#CBD5E1" stroke-dasharray="3,3"/>
+  <text x="706" y="531" text-anchor="middle" class="t-sm" fill="#64748B">物理裁剪丢弃！（仅用 shared_hidden 投影写全量 KV）</text>
+  <rect x="860" y="514" width="76" height="26" rx="5" fill="#10B981"/>
+  <text x="898" y="531" text-anchor="middle" class="t-w">仅算 140!</text>
+  <rect x="946" y="514" width="114" height="26" rx="13" fill="#059669"/>
+  <text x="1003" y="531" text-anchor="middle" class="t-w">Prefill 提速 ~2×</text>
+
+  <!-- Equivalence formula box -->
+  <rect x="428" y="554" width="630" height="40" rx="8" fill="#FFFFFF" stroke="#C4B5FD"/>
+  <text x="442" y="571" class="t-sm"><tspan font-weight="700" fill="#5B21B6">🔍 逐位等价保证：</tspan><tspan class="t-code">mask/compact</tspan> 共用 <tspan class="t-code">yoco_swa_visibility()</tspan>，<tspan class="t-code">_store_yoco_full_kv()</tspan> 写全量 KV。</text>
+  <text x="442" y="587" class="t-sm">运行 <tspan class="t-code">python examples/yoco/yoco_equiv.py mask-compact</tspan> 即可单卡秒级验证 L1 元数据等价性！</text>
+</svg>

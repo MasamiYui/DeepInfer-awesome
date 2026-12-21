@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 600" width="1120" height="600">
+  <defs>
+    <linearGradient id="bg5" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#FFFBEB"/>
+    </linearGradient>
+    <linearGradient id="gMain" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
+    </linearGradient>
+    <linearGradient id="gSamp" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#EC4899"/>
+      <stop offset="100%" stop-color="#BE185D"/>
+    </linearGradient>
+    <linearGradient id="gDraft" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0D9488"/>
+      <stop offset="100%" stop-color="#0F766E"/>
+    </linearGradient>
+    <linearGradient id="gNV" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#22C55E"/>
+      <stop offset="100%" stop-color="#15803D"/>
+    </linearGradient>
+    <linearGradient id="gHW" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#EF4444"/>
+      <stop offset="100%" stop-color="#B91C1C"/>
+    </linearGradient>
+    <filter id="sh5" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#0F172A" flood-opacity="0.09"/>
+    </filter>
+    <marker id="arr5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <style>
+    .h1 { font-family: 'PingFang SC', 'Microsoft YaHei', 'Inter', sans-serif; font-size: 22px; font-weight: 800; fill: #0F172A; }
+    .sub { font-family: 'PingFang SC', 'Microsoft YaHei', 'Inter', sans-serif; font-size: 13px; fill: #475569; }
+    .hdr { font-family: 'PingFang SC', 'Microsoft YaHei', 'Inter', sans-serif; font-size: 13.5px; font-weight: 800; fill: #FFFFFF; }
+    .lbl { font-family: 'PingFang SC', 'Microsoft YaHei', 'Inter', sans-serif; font-size: 12px; font-weight: 700; fill: #0F172A; }
+    .sm { font-family: 'PingFang SC', 'Microsoft YaHei', 'Inter', sans-serif; font-size: 11px; fill: #475569; }
+    .w { font-family: 'Inter', 'PingFang SC', sans-serif; font-size: 11px; font-weight: 700; fill: #FFFFFF; }
+    .code { font-family: 'SFMono-Regular', 'Menlo', monospace; font-size: 10.5px; font-weight: 600; fill: #1E293B; }
+  </style>
+
+  <rect width="1120" height="600" rx="18" fill="url(#bg5)"/>
+  <text x="560" y="36" text-anchor="middle" class="h1">三合一设备图捕获与 TileLang 双硬件抽象栈</text>
+  <text x="560" y="58" text-anchor="middle" class="sub">单内存池 + 单流零竞争重放三张图 · 同一套 Python 上层代码无缝驾驭 NVIDIA SM100 与华为昇腾 950DT</text>
+
+  <!-- TOP PANEL: Three-Graph Shared Pool -->
+  <g filter="url(#sh5)">
+    <rect x="28" y="74" width="1064" height="230" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+  </g>
+  <rect x="44" y="88" width="1032" height="30" rx="8" fill="#1E293B"/>
+  <text x="560" y="108" text-anchor="middle" class="hdr">⚡ 共享单一 graph_memory_pool + 单一 graph_stream（逆序从最大分桶捕获，复用显存 + 保证写后读顺序）</text>
+
+  <!-- Graph 1 -->
+  <rect x="48" y="130" width="314" height="156" rx="12" fill="#EFF6FF" stroke="#3B82F6" stroke-width="2"/>
+  <rect x="48" y="130" width="314" height="30" rx="12" fill="url(#gMain)"/>
+  <rect x="48" y="148" width="314" height="12" fill="url(#gMain)"/>
+  <text x="205" y="150" text-anchor="middle" class="hdr">图 ① CudaGraphRunner (主模型)</text>
+  <text x="62" y="180" class="sm">• 分桶策略：<tspan class="code">1, 2, 4, 8, 16, 24 ... max_bsz</tspan></text>
+  <text x="62" y="199" class="sm">• 图内含 <tspan class="code">DFlash.update_main_cache</tspan> 与 EPLB 统计</text>
+  <text x="62" y="218" class="sm">• 图内 CP 元数据广播 (<tspan class="code">cp_size &gt; 1</tspan>)</text>
+  <rect x="62" y="230" width="286" height="44" rx="7" fill="#DBEAFE" stroke="#60A5FA"/>
+  <text x="205" y="248" text-anchor="middle" class="lbl" fill="#1D4ED8">🏓 乒乓计时器 CUDAGraphTimer</text>
+  <text x="205" y="265" text-anchor="middle" class="sm">flip_event_buffer() 交替 Event 组 0/1 适配 ZOS</text>
+
+  <line x1="362" y1="208" x2="394" y2="208" stroke="#475569" stroke-width="2.5" marker-end="url(#arr5)"/>
+
+  <!-- Graph 2 -->
+  <rect x="400" y="130" width="320" height="156" rx="12" fill="#FDF2F8" stroke="#EC4899" stroke-width="2"/>
+  <rect x="400" y="130" width="320" height="30" rx="12" fill="url(#gSamp)"/>
+  <rect x="400" y="148" width="320" height="12" fill="url(#gSamp)"/>
+  <text x="560" y="150" text-anchor="middle" class="hdr">图 ② TargetSamplingCudaGraphRunner</text>
+  <text x="414" y="180" class="sm">• 仅 Driver 运行：Norm + LM Head + 验证采样</text>
+  <text x="414" y="199" class="sm">• 零拷贝直读 pinned <tspan class="code">SoMaskBuffer.bitmask</tspan></text>
+  <text x="414" y="218" class="sm">• 先读 <tspan class="code">MTPInfoPool</tspan> 上轮草稿完成验证</text>
+  <rect x="414" y="230" width="292" height="44" rx="7" fill="#FCE7F3" stroke="#F472B6"/>
+  <text x="560" y="248" text-anchor="middle" class="lbl" fill="#BE185D">🚀 MappedHostMemoryTensor 直写回主机</text>
+  <text x="560" y="265" text-anchor="middle" class="sm">跳过显式 D2H 拷贝，finalize 直接落 pinned 缓冲</text>
+
+  <line x1="720" y1="208" x2="752" y2="208" stroke="#475569" stroke-width="2.5" marker-end="url(#arr5)"/>
+
+  <!-- Graph 3 -->
+  <rect x="758" y="130" width="314" height="156" rx="12" fill="#F0FDFA" stroke="#14B8A6" stroke-width="2"/>
+  <rect x="758" y="130" width="314" height="30" rx="12" fill="url(#gDraft)"/>
+  <rect x="758" y="148" width="314" height="12" fill="url(#gDraft)"/>
+  <text x="915" y="150" text-anchor="middle" class="hdr">图 ③ DFlashCudaGraphRunner (草稿)</text>
+  <text x="772" y="180" class="sm">• 按 <tspan class="code">num_seqs</tspan> 分桶捕获块扩散草稿前向</text>
+  <text x="772" y="199" class="sm">• 单核 <tspan class="code">copy_dflash_decode_input</tspan> 填参</text>
+  <text x="772" y="218" class="sm">• 同流紧跟图②后复写 <tspan class="code">MTPInfoPool</tspan> 无竞争</text>
+  <rect x="772" y="230" width="286" height="44" rx="7" fill="#CCFBF1" stroke="#2DD4BF"/>
+  <text x="915" y="248" text-anchor="middle" class="lbl" fill="#0F766E">🎯 输出下轮草稿 + 置信度</text>
+  <text x="915" y="265" text-anchor="middle" class="sm">@eplb.preserve_statistics 保护捕获不污染统计</text>
+
+  <!-- BOTTOM PANEL: Dual-Hardware Abstraction -->
+  <g filter="url(#sh5)">
+    <rect x="28" y="322" width="1064" height="256" rx="14" fill="#FFFFFF" stroke="#FDE68A" stroke-width="2"/>
+  </g>
+
+  <!-- Dispatch bar -->
+  <rect x="48" y="338" width="1024" height="48" rx="10" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.5"/>
+  <text x="560" y="358" text-anchor="middle" class="lbl" fill="#92400E">🧩 统一抽象层：deepinfer/platform.py (懒加载 PLATFORM) + tilelang_ops/ops.py (自动扫描 *_tl + lazy.py 延迟 JIT)</text>
+  <text x="560" y="376" text-anchor="middle" class="sm">多架构 .so 共存：deepinfer/_so/nvidia-x86_64 与 deepinfer/_so/ascend-aarch64 · 严禁 __init__.py 提前初始化 CUDA/ACL</text>
+
+  <!-- Left: NVIDIA SM100 -->
+  <rect x="48" y="400" width="498" height="162" rx="12" fill="#F0FDF4" stroke="#22C55E" stroke-width="2"/>
+  <rect x="48" y="400" width="498" height="30" rx="12" fill="url(#gNV)"/>
+  <rect x="48" y="418" width="498" height="12" fill="url(#gNV)"/>
+  <text x="297" y="420" text-anchor="middle" class="hdr">🟢 NVIDIA SM100 GPU 平台栈 (ACCELERATOR=nvidia)</text>
+  <text x="64" y="452" class="sm">• <tspan font-weight="700" fill="#15803D">TileLang 后端</tspan>：<tspan class="code">tilelang_ops/cuda/*.py</tspan>（<tspan class="code">T.pdl_sync</tspan>, <tspan class="code">T.alloc_reducer</tspan>, UVA）</text>
+  <text x="64" y="473" class="sm">• <tspan font-weight="700" fill="#15803D">算子库生态</tspan>：FlashMLA + DeepGEMM + DeepEP + DeepSelect + FlashAttn-4</text>
+  <text x="64" y="494" class="sm">• <tspan font-weight="700" fill="#15803D">通信与内存</tspan>：NCCL (<tspan class="code">DEEPINFER_NCCL_NUM_SMS=32</tspan>) + <tspan class="code">cuMemAlloc</tspan> + <tspan class="code">symm_mem</tspan></text>
+  <text x="64" y="515" class="sm">• <tspan font-weight="700" fill="#15803D">特色优化</tspan>：Engram Host-RAM 单边 RDMA · ViT SM100 三核 GEMM 尾融合</text>
+  <text x="64" y="536" class="sm">• <tspan font-weight="700" fill="#15803D">编译方式</tspan>：<tspan class="code">CUDAExtension</tspan> + CUDA ≥ 13.2 + <tspan class="code">cuMemcpyBatchAsync</tspan></text>
+
+  <!-- Right: Huawei Ascend 950DT -->
+  <rect x="574" y="400" width="498" height="162" rx="12" fill="#FEF2F2" stroke="#EF4444" stroke-width="2"/>
+  <rect x="574" y="400" width="498" height="30" rx="12" fill="url(#gHW)"/>
+  <rect x="574" y="418" width="498" height="12" fill="url(#gHW)"/>
+  <text x="823" y="420" text-anchor="middle" class="hdr">🔴 华为昇腾 Ascend 950DT NPU 栈 (ACCELERATOR=ascend)</text>
+  <text x="590" y="452" class="sm">• <tspan font-weight="700" fill="#B91C1C">TileLang 后端</tspan>：<tspan class="code">tilelang_ops/asc/*.py</tspan>（<tspan class="code">T.SimtVF/SimdVF</tspan>, 32KB UB 分块）</text>
+  <text x="590" y="473" class="sm">• <tspan font-weight="700" fill="#B91C1C">算子库生态</tspan>：FlashMLA + DeepGEMM-Ascend + DeepEP-Ascend + <tspan class="code">npu_ops</tspan> 懒补丁</text>
+  <text x="590" y="494" class="sm">• <tspan font-weight="700" fill="#B91C1C">通信与内存</tspan>：HCCL + <tspan class="code">ACL_MEM_MALLOC_HUGE1G_ONLY</tspan> 1GiB 巨页 + <tspan class="code">ACLSHMEM</tspan></text>
+  <text x="590" y="515" class="sm">• <tspan font-weight="700" fill="#B91C1C">特色优化</tspan>：EPLB AscendC UDMA 融合拉取 (<tspan class="code">udma_copy.asc</tspan>) · <tspan class="code">transfer_to_npu</tspan></text>
+  <text x="590" y="536" class="sm">• <tspan font-weight="700" fill="#B91C1C">编译方式</tspan>：<tspan class="code">BuildExtensionWithAsc</tspan> + CANN 9.3 + <tspan class="code">bisheng --npu-arch=dav-3510</tspan></text>
+</svg>

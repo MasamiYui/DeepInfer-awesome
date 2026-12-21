@@ -1,0 +1,194 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 560" width="1120" height="560">
+  <defs>
+    <linearGradient id="bg2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#F1F5F9"/>
+    </linearGradient>
+    <linearGradient id="cpuGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#0284C7"/>
+    </linearGradient>
+    <linearGradient id="postGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#A78BFA"/>
+      <stop offset="100%" stop-color="#7C3AED"/>
+    </linearGradient>
+    <linearGradient id="fwdGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#34D399"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+    <linearGradient id="sampGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FBBF24"/>
+      <stop offset="100%" stop-color="#D97706"/>
+    </linearGradient>
+    <linearGradient id="fixGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F472B6"/>
+      <stop offset="100%" stop-color="#DB2777"/>
+    </linearGradient>
+    <pattern id="idleStripe" width="10" height="10" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <rect width="10" height="10" fill="#FEE2E2"/>
+      <line x1="0" y1="0" x2="0" y2="10" stroke="#FCA5A5" stroke-width="4"/>
+    </pattern>
+    <filter id="sh2" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0F172A" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrPink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#DB2777"/>
+    </marker>
+  </defs>
+
+  <style>
+    .t-h1 { font-family: 'PingFang SC', 'Microsoft YaHei', 'Inter', sans-serif; font-size: 22px; font-weight: 800; fill: #0F172A; }
+    .t-sub { font-family: 'PingFang SC', 'Microsoft YaHei', 'Inter', sans-serif; font-size: 13px; fill: #475569; }
+    .t-sec { font-family: 'PingFang SC', 'Microsoft YaHei', 'Inter', sans-serif; font-size: 14.5px; font-weight: 800; fill: #0F172A; }
+    .t-lane { font-family: 'Inter', 'PingFang SC', sans-serif; font-size: 13px; font-weight: 700; fill: #334155; }
+    .t-blk { font-family: 'Inter', 'PingFang SC', sans-serif; font-size: 11.5px; font-weight: 700; fill: #FFFFFF; }
+    .t-idle { font-family: 'PingFang SC', 'Inter', sans-serif; font-size: 11.5px; font-weight: 700; fill: #B91C1C; }
+    .t-note { font-family: 'PingFang SC', 'Microsoft YaHei', 'Inter', sans-serif; font-size: 11.5px; fill: #334155; }
+    .t-code { font-family: 'SFMono-Regular', 'Menlo', monospace; font-size: 11px; font-weight: 600; fill: #1E293B; }
+  </style>
+
+  <rect width="1120" height="560" rx="18" fill="url(#bg2)"/>
+
+  <!-- Header -->
+  <text x="560" y="38" text-anchor="middle" class="t-h1">同步调度 vs. 零开销异步调度（ZOS）时间轴对比</text>
+  <text x="560" y="60" text-anchor="middle" class="t-sub">DEEPINFER_ZERO_OVERHEAD_SCHEDULING=1 如何把 CPU 调度与后处理完全“藏进” GPU/NPU 计算时间里</text>
+
+  <!-- Panel 1: Traditional Synchronous Scheduling -->
+  <g filter="url(#sh2)">
+    <rect x="28" y="78" width="1064" height="175" rx="14" fill="#FFFFFF" stroke="#FECACA" stroke-width="2"/>
+  </g>
+  <rect x="44" y="92" width="12" height="22" rx="4" fill="#EF4444"/>
+  <text x="64" y="108" class="t-sec" fill="#B91C1C">① 传统同步模式（ZOS = 0）：每步强同步，GPU 频繁空转“发呆”</text>
+
+  <!-- Lanes -->
+  <text x="52" y="152" class="t-lane">CPU 线程</text>
+  <text x="52" y="210" class="t-lane">GPU / NPU</text>
+  <line x1="130" y1="126" x2="130" y2="235" stroke="#CBD5E1" stroke-width="1.5"/>
+
+  <!-- Step N-1 Sync -->
+  <rect x="140" y="130" width="90" height="36" rx="7" fill="url(#cpuGrad)"/>
+  <text x="185" y="152" text-anchor="middle" class="t-blk">Sched(N-1)</text>
+  <rect x="140" y="186" width="90" height="36" rx="7" fill="url(#idleStripe)" stroke="#F87171" stroke-width="1.5"/>
+  <text x="185" y="208" text-anchor="middle" class="t-idle">IDLE</text>
+
+  <rect x="234" y="186" width="170" height="36" rx="7" fill="url(#fwdGrad)"/>
+  <text x="319" y="208" text-anchor="middle" class="t-blk">Forward(N-1)</text>
+  <rect x="408" y="186" width="84" height="36" rx="7" fill="url(#sampGrad)"/>
+  <text x="450" y="208" text-anchor="middle" class="t-blk">Sample(N-1)</text>
+  <rect x="234" y="130" width="258" height="36" rx="7" fill="#F1F5F9" stroke="#CBD5E1" stroke-dasharray="4,3"/>
+  <text x="363" y="152" text-anchor="middle" class="t-note">CPU 等待 GPU 采样完成 (Sync 阻塞)</text>
+
+  <!-- Sync barrier -->
+  <line x1="496" y1="124" x2="496" y2="232" stroke="#DC2626" stroke-width="2" stroke-dasharray="4,3"/>
+  <text x="496" y="246" text-anchor="middle" font-size="10.5" font-weight="700" fill="#DC2626" font-family="sans-serif">CPU-GPU 强同步</text>
+
+  <!-- PostProc + Sched N -->
+  <rect x="500" y="130" width="102" height="36" rx="7" fill="url(#postGrad)"/>
+  <text x="551" y="152" text-anchor="middle" class="t-blk">PostProc(N-1)</text>
+  <rect x="606" y="130" width="92" height="36" rx="7" fill="url(#cpuGrad)"/>
+  <text x="652" y="152" text-anchor="middle" class="t-blk">Sched(N)</text>
+
+  <rect x="500" y="186" width="198" height="36" rx="7" fill="url(#idleStripe)" stroke="#EF4444" stroke-width="1.8"/>
+  <text x="599" y="208" text-anchor="middle" class="t-idle">⚠️ GPU 气泡空转 (气泡高达数 ms!)</text>
+
+  <!-- Step N Sync -->
+  <rect x="702" y="186" width="170" height="36" rx="7" fill="url(#fwdGrad)"/>
+  <text x="787" y="208" text-anchor="middle" class="t-blk">Forward(N)</text>
+  <rect x="876" y="186" width="84" height="36" rx="7" fill="url(#sampGrad)"/>
+  <text x="918" y="208" text-anchor="middle" class="t-blk">Sample(N)</text>
+  <rect x="702" y="130" width="258" height="36" rx="7" fill="#F1F5F9" stroke="#CBD5E1" stroke-dasharray="4,3"/>
+  <text x="831" y="152" text-anchor="middle" class="t-note">CPU 再次阻塞等待 Sample(N)</text>
+
+  <rect x="964" y="130" width="108" height="36" rx="7" fill="url(#postGrad)"/>
+  <text x="1018" y="152" text-anchor="middle" class="t-blk">PostProc(N)</text>
+  <rect x="964" y="186" width="108" height="36" rx="7" fill="url(#idleStripe)" stroke="#EF4444" stroke-width="1.8"/>
+  <text x="1018" y="208" text-anchor="middle" class="t-idle">⚠️ GPU IDLE</text>
+
+  <!-- Panel 2: ZOS Pipeline -->
+  <g filter="url(#sh2)">
+    <rect x="28" y="272" width="1064" height="266" rx="14" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="2.2"/>
+  </g>
+  <rect x="44" y="286" width="12" height="22" rx="4" fill="#10B981"/>
+  <text x="64" y="302" class="t-sec" fill="#047857">② DeepInfer 零开销调度（ZOS = 1）：4 阶段无缝交叠，GPU 满载零气泡！</text>
+
+  <text x="52" y="352" class="t-lane">CPU Driver</text>
+  <text x="52" y="422" class="t-lane">GPU / NPU</text>
+  <line x1="130" y1="322" x2="130" y2="454" stroke="#CBD5E1" stroke-width="1.5"/>
+
+  <!-- GPU Stream (Continuous Packed!) -->
+  <rect x="140" y="396" width="160" height="42" rx="7" fill="url(#fwdGrad)"/>
+  <text x="220" y="421" text-anchor="middle" class="t-blk">Forward(N-1)</text>
+
+  <rect x="303" y="396" width="84" height="42" rx="7" fill="url(#sampGrad)"/>
+  <text x="345" y="421" text-anchor="middle" class="t-blk">Sample(N-1)</text>
+
+  <rect x="390" y="396" width="76" height="42" rx="7" fill="url(#fixGrad)"/>
+  <text x="428" y="415" text-anchor="middle" class="t-blk" font-size="10.5">ZOS-Fix(N)</text>
+  <text x="428" y="429" text-anchor="middle" class="t-blk" font-size="9.5">q/k+Gather</text>
+
+  <rect x="469" y="396" width="164" height="42" rx="7" fill="url(#fwdGrad)"/>
+  <text x="551" y="421" text-anchor="middle" class="t-blk">Forward(N)</text>
+
+  <rect x="636" y="396" width="84" height="42" rx="7" fill="url(#sampGrad)"/>
+  <text x="678" y="421" text-anchor="middle" class="t-blk">Sample(N)</text>
+
+  <rect x="723" y="396" width="76" height="42" rx="7" fill="url(#fixGrad)"/>
+  <text x="761" y="415" text-anchor="middle" class="t-blk" font-size="10.5">ZOS-Fix(N+1)</text>
+  <text x="761" y="429" text-anchor="middle" class="t-blk" font-size="9.5">q/k+Gather</text>
+
+  <rect x="802" y="396" width="164" height="42" rx="7" fill="url(#fwdGrad)"/>
+  <text x="884" y="421" text-anchor="middle" class="t-blk">Forward(N+1)</text>
+
+  <rect x="969" y="396" width="100" height="42" rx="7" fill="url(#sampGrad)"/>
+  <text x="1019" y="421" text-anchor="middle" class="t-blk">Sample(N+1)</text>
+
+  <!-- CPU Driver Overlapped Blocks -->
+  <rect x="215" y="328" width="90" height="38" rx="7" fill="url(#cpuGrad)"/>
+  <text x="260" y="346" text-anchor="middle" class="t-blk">Sched(N)</text>
+  <text x="260" y="359" text-anchor="middle" class="t-blk" font-size="9.5">乐观预估长度</text>
+
+  <rect x="309" y="328" width="110" height="38" rx="7" fill="#0EA5E9"/>
+  <text x="364" y="346" text-anchor="middle" class="t-blk">Launch Fwd(N)</text>
+  <text x="364" y="359" text-anchor="middle" class="t-blk" font-size="9.5">forbid_cuda_sync</text>
+
+  <rect x="424" y="328" width="112" height="38" rx="7" fill="url(#postGrad)"/>
+  <text x="480" y="346" text-anchor="middle" class="t-blk">PostProc(N-1)</text>
+  <text x="480" y="359" text-anchor="middle" class="t-blk" font-size="9.5">与 Fwd(N) 并行!</text>
+
+  <rect x="541" y="328" width="134" height="38" rx="7" fill="#F59E0B"/>
+  <text x="608" y="346" text-anchor="middle" class="t-blk">Refresh + Launch</text>
+  <text x="608" y="359" text-anchor="middle" class="t-blk" font-size="9.5">Sample(N) + GC释放</text>
+
+  <rect x="680" y="328" width="96" height="38" rx="7" fill="url(#cpuGrad)"/>
+  <text x="728" y="346" text-anchor="middle" class="t-blk">Sched(N+1)</text>
+  <text x="728" y="359" text-anchor="middle" class="t-blk" font-size="9.5">+ Launch Fwd</text>
+
+  <rect x="781" y="328" width="112" height="38" rx="7" fill="url(#postGrad)"/>
+  <text x="837" y="346" text-anchor="middle" class="t-blk">PostProc(N)</text>
+  <text x="837" y="359" text-anchor="middle" class="t-blk" font-size="9.5">与 Fwd(N+1) 并行!</text>
+
+  <rect x="898" y="328" width="144" height="38" rx="7" fill="#F59E0B"/>
+  <text x="970" y="346" text-anchor="middle" class="t-blk">Refresh + Sample(N+1)</text>
+  <text x="970" y="359" text-anchor="middle" class="t-blk" font-size="9.5">pre_sampler_sync()</text>
+
+  <!-- Event Arrows -->
+  <path d="M 387 396 C 392 380, 412 378, 424 366" fill="none" stroke="#2563EB" stroke-width="2" marker-end="url(#arrBlue)"/>
+  <text x="383" y="387" text-anchor="end" font-size="10" font-weight="700" fill="#1D4ED8" font-family="monospace">sample_end_evt(N-1)</text>
+
+  <path d="M 466 396 C 482 378, 518 378, 541 366" fill="none" stroke="#DB2777" stroke-width="2" marker-end="url(#arrPink)"/>
+  <text x="564" y="388" text-anchor="middle" font-size="10" font-weight="700" fill="#BE185D" font-family="monospace">ready_evt (MappedHost)</text>
+
+  <!-- Key Mechanisms Strip -->
+  <rect x="44" y="458" width="1032" height="64" rx="10" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1.5"/>
+  <text x="60" y="481" class="t-note"><tspan font-weight="800" fill="#047857">🔑 四大核心机制：</tspan>
+    <tspan font-weight="700">① 乐观调度</tspan>（用 <tspan class="t-code">total_inflight_tokens</tspan> 预留 KV 块）
+    <tspan font-weight="700">② GPU 现场纠偏</tspan>（<tspan class="t-code">compute_seqlens_q/k_zos</tspan> + <tspan class="t-code">gather_input_ids_zos</tspan> 直接读上一步显存输出）
+  </text>
+  <text x="60" y="505" class="t-note">
+    <tspan font-weight="700">③ 零拷贝主机写回</tspan>（<tspan class="t-code">MappedHostMemoryTensor</tspan> 直接把 GPU 算出的 <tspan class="t-code">seqlens_q</tspan> 写入 pinned RAM）
+    <tspan font-weight="700">④ 防偷懒守卫</tspan>（<tspan class="t-code">forbid_cuda_sync()</tspan> 严禁热路径隐式同步）
+  </text>
+</svg>

@@ -1,0 +1,175 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 620" width="1120" height="620">
+  <defs>
+    <linearGradient id="bg4" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#FAF5FF"/>
+    </linearGradient>
+    <linearGradient id="c1" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#6366F1"/>
+      <stop offset="100%" stop-color="#4F46E5"/>
+    </linearGradient>
+    <linearGradient id="c2" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+    <linearGradient id="c3" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F97316"/>
+      <stop offset="100%" stop-color="#EA580C"/>
+    </linearGradient>
+    <filter id="sh4" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#0F172A" flood-opacity="0.09"/>
+    </filter>
+    <marker id="arr4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <style>
+    .h1 { font-family: 'PingFang SC', 'Microsoft YaHei', 'Inter', sans-serif; font-size: 22px; font-weight: 800; fill: #0F172A; }
+    .sub { font-family: 'PingFang SC', 'Microsoft YaHei', 'Inter', sans-serif; font-size: 13px; fill: #475569; }
+    .hdr { font-family: 'PingFang SC', 'Microsoft YaHei', 'Inter', sans-serif; font-size: 14px; font-weight: 800; fill: #FFFFFF; }
+    .lbl { font-family: 'PingFang SC', 'Microsoft YaHei', 'Inter', sans-serif; font-size: 12px; font-weight: 700; fill: #0F172A; }
+    .sm { font-family: 'PingFang SC', 'Microsoft YaHei', 'Inter', sans-serif; font-size: 11px; fill: #475569; }
+    .w { font-family: 'Inter', 'PingFang SC', sans-serif; font-size: 11px; font-weight: 700; fill: #FFFFFF; }
+    .code { font-family: 'SFMono-Regular', 'Menlo', monospace; font-size: 10.5px; font-weight: 600; fill: #1E293B; }
+  </style>
+
+  <rect width="1120" height="620" rx="18" fill="url(#bg4)"/>
+  <text x="560" y="38" text-anchor="middle" class="h1">DeepSeek-V4.1-Flash 三大系统与模型联合创新</text>
+  <text x="560" y="60" text-anchor="middle" class="sub">MHC 4流超连接极致融合 · Engram 网卡单边 RDMA 隐藏延迟 · Mirror-CP 8× 压缩省通信</text>
+
+  <!-- COLUMN 1: MHC & mega_mhc -->
+  <g filter="url(#sh4)">
+    <rect x="28" y="80" width="342" height="516" rx="14" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="2"/>
+    <path d="M 28 94 Q 28 80 42 80 L 356 80 Q 370 80 370 94 L 370 116 L 28 116 Z" fill="url(#c1)"/>
+    <text x="199" y="103" text-anchor="middle" class="hdr">① MHC 4流残差与 mega_mhc</text>
+  </g>
+
+  <text x="46" y="138" class="lbl" fill="#4338CA">4 车道残差干道 [n, hc_mult=4, 5120]</text>
+  <!-- 4 colored stream lanes -->
+  <rect x="48" y="150" width="68" height="26" rx="6" fill="#06B6D4"/><text x="82" y="167" text-anchor="middle" class="w">Stream 0</text>
+  <rect x="124" y="150" width="68" height="26" rx="6" fill="#3B82F6"/><text x="158" y="167" text-anchor="middle" class="w">Stream 1</text>
+  <rect x="200" y="150" width="68" height="26" rx="6" fill="#6366F1"/><text x="234" y="167" text-anchor="middle" class="w">Stream 2</text>
+  <rect x="276" y="150" width="74" height="26" rx="6" fill="#8B5CF6"/><text x="313" y="167" text-anchor="middle" class="w">Stream 3</text>
+
+  <line x1="199" y1="176" x2="199" y2="202" stroke="#475569" stroke-width="2" marker-end="url(#arr4)"/>
+
+  <!-- Sinkhorn Box -->
+  <rect x="46" y="206" width="306" height="92" rx="10" fill="#EEF2FF" stroke="#818CF8" stroke-width="1.5"/>
+  <text x="199" y="226" text-anchor="middle" class="lbl" fill="#3730A3">Sinkhorn-Knopp 双随机流形约束</text>
+  <text x="60" y="246" class="sm">• <tspan class="code">mhc_prenorm_gemm</tspan> 输出 24 维混合参数：</text>
+  <text x="60" y="263" class="sm">  4 pre + 4 post (×2.0) + 16 残差矩阵 (4×4)</text>
+  <text x="60" y="280" class="sm">• 迭代投影至 Birkhoff 多面体，杜绝深层梯度爆炸</text>
+
+  <line x1="199" y1="298" x2="199" y2="324" stroke="#475569" stroke-width="2" marker-end="url(#arr4)"/>
+
+  <!-- Lazy Post-Pre Fusion -->
+  <rect x="46" y="328" width="306" height="120" rx="10" fill="#4F46E5"/>
+  <text x="199" y="350" text-anchor="middle" class="hdr">⚡ deep_gemm.mega_mhc 单核全融合</text>
+  <rect x="60" y="362" width="278" height="24" rx="5" fill="#6366F1"/>
+  <text x="199" y="378" text-anchor="middle" class="w">上层延迟 hc_post + 本层 hc_pre + Sinkhorn</text>
+  <rect x="60" y="392" width="278" height="24" rx="5" fill="#7C3AED"/>
+  <text x="199" y="408" text-anchor="middle" class="w">+ RMSNorm + MXFP8 量化 (一次读出!)</text>
+  <text x="199" y="436" text-anchor="middle" class="w" font-size="10.5">HCLazyPostData 用完即 .clear() 压低峰值显存</text>
+
+  <line x1="199" y1="448" x2="199" y2="474" stroke="#475569" stroke-width="2" marker-end="url(#arr4)"/>
+
+  <!-- Zero-copy handoff -->
+  <rect x="46" y="478" width="306" height="98" rx="10" fill="#F0FDF4" stroke="#34D399" stroke-width="1.5"/>
+  <text x="199" y="499" text-anchor="middle" class="lbl" fill="#047857">🎯 零拷贝直写 Mega MoE SymmBuffer</text>
+  <text x="60" y="519" class="sm">• <tspan class="code">ffn_norm_forward</tspan> 直接把 FP8 激活与</text>
+  <text x="60" y="537" class="sm">  <tspan class="code">x_sf / shared_l1_acts_sf</tspan> 写入对称缓冲区</text>
+  <text x="60" y="556" class="sm">• <tspan class="code">hc_shifted=True</tspan> 末层自然收束，省掉 HCHead</text>
+
+  <!-- COLUMN 2: Engram RDMA -->
+  <g filter="url(#sh4)">
+    <rect x="389" y="80" width="342" height="516" rx="14" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="2"/>
+    <path d="M 389 94 Q 389 80 403 80 L 717 80 Q 731 80 731 94 L 731 116 L 389 116 Z" fill="url(#c2)"/>
+    <text x="560" y="103" text-anchor="middle" class="hdr">② Engram 条件记忆 + 单边 RDMA</text>
+  </g>
+
+  <!-- Step 1: Vocab compression + Hash -->
+  <rect x="407" y="132" width="306" height="96" rx="10" fill="#ECFDF5" stroke="#6EE7B7"/>
+  <text x="560" y="152" text-anchor="middle" class="lbl" fill="#047857">词表归一化 + 全局唯一素数哈希</text>
+  <text x="420" y="172" class="sm">• <tspan class="code">CompressedTokenizer</tspan>: NFKC/小写/去空格</text>
+  <text x="420" y="190" class="sm">• 图像占位符映射为 <tspan class="code">IMAGE_SENTINEL = -1</tspan></text>
+  <text x="420" y="208" class="sm">• <tspan class="code">engram_hash</tspan>: 每 (层, N, 头) 独立素数模数</text>
+
+  <line x1="560" y1="228" x2="560" y2="252" stroke="#475569" stroke-width="2" marker-end="url(#arr4)"/>
+
+  <!-- Step 2: Host Memory Sharding + RDMA -->
+  <rect x="407" y="256" width="306" height="128" rx="10" fill="#F0FDFA" stroke="#14B8A6" stroke-width="1.8"/>
+  <text x="560" y="276" text-anchor="middle" class="lbl" fill="#0F766E">ENP 词表分片（GPU 省 HBM 秘诀）</text>
+  <rect x="421" y="286" width="132" height="44" rx="7" fill="#0D9488"/>
+  <text x="487" y="305" text-anchor="middle" class="w">Host Pinned RAM</text>
+  <text x="487" y="320" text-anchor="middle" class="w" font-size="9.5">1/ENP FP8 词表分片</text>
+
+  <rect x="567" y="286" width="132" height="44" rx="7" fill="#0284C7"/>
+  <text x="633" y="305" text-anchor="middle" class="w">GPU 显存 (NVLink)</text>
+  <text x="633" y="320" text-anchor="middle" class="w" font-size="9.5">微小 UE8M0 Scales</text>
+
+  <text x="420" y="350" class="sm">• Prefill 用 <tspan class="code">ENP8</tspan>；Decode 用 <tspan class="code">ENP = DP/EP</tspan></text>
+  <text x="420" y="368" class="sm">• Ascend NPU 暂全驻留 HBM (<tspan class="code">FORCE_GPU</tspan>)</text>
+
+  <line x1="560" y1="384" x2="560" y2="408" stroke="#475569" stroke-width="2" marker-end="url(#arr4)"/>
+
+  <!-- Step 3: Latency Hiding -->
+  <rect x="407" y="412" width="306" height="164" rx="10" fill="#047857"/>
+  <text x="560" y="434" text-anchor="middle" class="hdr" font-size="12.5">🚀 Layer 0 前发单边 RDMA 隐藏延迟</text>
+  <rect x="421" y="448" width="278" height="30" rx="6" fill="#10B981"/>
+  <text x="560" y="467" text-anchor="middle" class="w" font-size="10.5">入口：EngramRuntime.fetch() 触发异步读</text>
+  <rect x="421" y="486" width="278" height="30" rx="6" fill="#059669" stroke="#6EE7B7"/>
+  <text x="560" y="505" text-anchor="middle" class="w" font-size="10.5">主干算前层时，网卡后台把向量搬入显存</text>
+  <rect x="421" y="524" width="278" height="38" rx="6" fill="#ECFDF5"/>
+  <text x="560" y="541" text-anchor="middle" class="lbl" font-size="10.8" fill="#065F46">到 Engram 层：embed_hook() → 门控融合</text>
+  <text x="560" y="555" text-anchor="middle" class="sm">原地注入 4-Stream 主干（仅限 Encoder 层）</text>
+
+  <!-- COLUMN 3: Mirror-CP & C2 8x reduction -->
+  <g filter="url(#sh4)">
+    <rect x="750" y="80" width="342" height="516" rx="14" fill="#FFFFFF" stroke="#FED7AA" stroke-width="2"/>
+    <path d="M 750 94 Q 750 80 764 80 L 1078 80 Q 1092 80 1092 94 L 1092 116 L 750 116 Z" fill="url(#c3)"/>
+    <text x="921" y="103" text-anchor="middle" class="hdr">③ Mirror-CP 均衡切分与 8× 省带宽</text>
+  </g>
+
+  <text x="768" y="138" class="lbl" fill="#C2410C">Zigzag 镜像切分（例：CP=4，切为 8 段）</text>
+  <text x="768" y="155" class="sm">因果注意力后段计算重，首尾配对让每卡计算量完全一致！</text>
+
+  <!-- 8 segments bar -->
+  <rect x="768" y="166" width="36" height="28" rx="4" fill="#3B82F6"/><text x="786" y="184" text-anchor="middle" class="w">S0</text>
+  <rect x="807" y="166" width="36" height="28" rx="4" fill="#10B981"/><text x="825" y="184" text-anchor="middle" class="w">S1</text>
+  <rect x="846" y="166" width="36" height="28" rx="4" fill="#F59E0B"/><text x="864" y="184" text-anchor="middle" class="w">S2</text>
+  <rect x="885" y="166" width="36" height="28" rx="4" fill="#EC4899"/><text x="903" y="184" text-anchor="middle" class="w">S3</text>
+  <rect x="924" y="166" width="36" height="28" rx="4" fill="#EC4899"/><text x="942" y="184" text-anchor="middle" class="w">S4</text>
+  <rect x="963" y="166" width="36" height="28" rx="4" fill="#F59E0B"/><text x="981" y="184" text-anchor="middle" class="w">S5</text>
+  <rect x="1002" y="166" width="36" height="28" rx="4" fill="#10B981"/><text x="1020" y="184" text-anchor="middle" class="w">S6</text>
+  <rect x="1041" y="166" width="36" height="28" rx="4" fill="#3B82F6"/><text x="1059" y="184" text-anchor="middle" class="w">S7</text>
+
+  <!-- Rank assignments -->
+  <rect x="768" y="204" width="148" height="26" rx="6" fill="#EFF6FF" stroke="#3B82F6"/>
+  <text x="842" y="221" text-anchor="middle" class="code" fill="#1D4ED8">Rank 0: S0 + S7</text>
+  <rect x="926" y="204" width="150" height="26" rx="6" fill="#ECFDF5" stroke="#10B981"/>
+  <text x="1001" y="221" text-anchor="middle" class="code" fill="#047857">Rank 1: S1 + S6</text>
+  <rect x="768" y="236" width="148" height="26" rx="6" fill="#FFFBEB" stroke="#F59E0B"/>
+  <text x="842" y="253" text-anchor="middle" class="code" fill="#B45309">Rank 2: S2 + S5</text>
+  <rect x="926" y="236" width="150" height="26" rx="6" fill="#FDF2F8" stroke="#EC4899"/>
+  <text x="1001" y="253" text-anchor="middle" class="code" fill="#BE185D">Rank 3: S3 + S4</text>
+
+  <!-- C2 Local Compression before All-Gather -->
+  <rect x="768" y="278" width="308" height="148" rx="10" fill="#FFF7ED" stroke="#FB923C" stroke-width="1.8"/>
+  <text x="922" y="300" text-anchor="middle" class="lbl" fill="#C2410C">🔥 C2 组对齐本地压缩 → 通信量直降 8×</text>
+  <text x="782" y="322" class="sm">• 切分点严格对齐完整 C2 二元组 <tspan class="code">[2b, 2b+1]</tspan></text>
+  <text x="782" y="340" class="sm">• 通信前本地先做 Softmax 门控压缩：</text>
+  <rect x="782" y="350" width="280" height="24" rx="5" fill="#F97316"/>
+  <text x="922" y="366" text-anchor="middle" class="w">FP32(score+latent) → BF16(1/2长 × 1/2宽)</text>
+  <text x="782" y="394" class="sm">• <tspan class="code">2×(精度) × 2×(Token) × 2×(宽度) = 8× 省带宽！</tspan></text>
+  <text x="782" y="412" class="sm">• 仅附带微小 FP32 尾包更新 <tspan class="code">ca_state</tspan> 边界态</text>
+
+  <!-- Zero-copy BucketBuffer & YOCO+CP -->
+  <rect x="768" y="440" width="308" height="136" rx="10" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="922" y="462" text-anchor="middle" class="lbl" fill="#0F172A">📡 零拷贝 BucketBuffer 与 YOCO 联动</text>
+  <text x="782" y="484" class="sm">• <tspan class="code">CPManager</tspan> 基于 <tspan class="code">deep_ep.BucketBuffer</tspan>，</text>
+  <text x="782" y="501" class="sm">  在独立拷贝流与 <tspan class="code">q_b_proj</tspan> 重叠搬运</text>
+  <text x="782" y="522" class="sm">• YOCO compact + CP：“先紧缩再重排 Zigzag”</text>
+  <text x="782" y="540" class="sm">• 若尾段仅落单卡，自动退化为 <tspan class="code">cp.broadcast</tspan></text>
+  <text x="782" y="558" class="sm">• 元数据延迟至 GPU 生成，零 CPU 广播负担</text>
+</svg>

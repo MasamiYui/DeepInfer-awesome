@@ -1,0 +1,157 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 520" width="1120" height="520">
+  <defs>
+    <linearGradient id="bg6" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#ECFDF5"/>
+    </linearGradient>
+    <linearGradient id="s1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#3B82F6"/><stop offset="100%" stop-color="#1D4ED8"/></linearGradient>
+    <linearGradient id="s2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#8B5CF6"/><stop offset="100%" stop-color="#6D28D9"/></linearGradient>
+    <linearGradient id="s3" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#EC4899"/><stop offset="100%" stop-color="#BE185D"/></linearGradient>
+    <linearGradient id="s4" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#F97316"/><stop offset="100%" stop-color="#C2410C"/></linearGradient>
+    <linearGradient id="s5" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0D9488"/><stop offset="100%" stop-color="#0F766E"/></linearGradient>
+    <linearGradient id="s6" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#10B981"/><stop offset="100%" stop-color="#047857"/></linearGradient>
+    <filter id="sh6" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#0F172A" flood-opacity="0.09"/>
+    </filter>
+    <marker id="arr6" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B"/>
+    </marker>
+  </defs>
+
+  <style>
+    .h1 { font-family: 'PingFang SC', 'Microsoft YaHei', 'Inter', sans-serif; font-size: 22px; font-weight: 800; fill: #0F172A; }
+    .sub { font-family: 'PingFang SC', 'Microsoft YaHei', 'Inter', sans-serif; font-size: 13px; fill: #475569; }
+    .num { font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 800; fill: #FFFFFF; }
+    .ct { font-family: 'PingFang SC', 'Microsoft YaHei', 'Inter', sans-serif; font-size: 14px; font-weight: 800; fill: #0F172A; }
+    .sm { font-family: 'PingFang SC', 'Microsoft YaHei', 'Inter', sans-serif; font-size: 11px; fill: #475569; }
+    .code { font-family: 'SFMono-Regular', 'Menlo', monospace; font-size: 10px; font-weight: 600; fill: #0F172A; }
+    .warn { font-family: 'PingFang SC', 'Microsoft YaHei', 'Inter', sans-serif; font-size: 12px; font-weight: 700; fill: #991B1B; }
+  </style>
+
+  <rect width="1120" height="520" rx="18" fill="url(#bg6)"/>
+  <text x="560" y="38" text-anchor="middle" class="h1">DeepInfer 开源贡献者 PR 实战全流程与质量红线</text>
+  <text x="560" y="60" text-anchor="middle" class="sub">哪怕手头没有 SM100 / 昇腾 950，也能通过纯 CPU 单元测试、配置校验与文档工具提交高质量 PR！</text>
+
+  <!-- Connectors -->
+  <line x1="188" y1="195" x2="206" y2="195" stroke="#64748B" stroke-width="2.5" marker-end="url(#arr6)"/>
+  <line x1="364" y1="195" x2="382" y2="195" stroke="#64748B" stroke-width="2.5" marker-end="url(#arr6)"/>
+  <line x1="540" y1="195" x2="558" y2="195" stroke="#64748B" stroke-width="2.5" marker-end="url(#arr6)"/>
+  <line x1="716" y1="195" x2="734" y2="195" stroke="#64748B" stroke-width="2.5" marker-end="url(#arr6)"/>
+  <line x1="892" y1="195" x2="910" y2="195" stroke="#64748B" stroke-width="2.5" marker-end="url(#arr6)"/>
+
+  <!-- 6 Stage Cards (width 156 each, gap 20) -->
+  <!-- Step 1 -->
+  <g filter="url(#sh6)">
+    <rect x="30" y="88" width="156" height="222" rx="12" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="2"/>
+    <circle cx="108" cy="116" r="18" fill="url(#s1)"/>
+    <text x="108" y="121" text-anchor="middle" class="num">01</text>
+    <text x="108" y="152" text-anchor="middle" class="ct">选定切入点</text>
+    <text x="42" y="176" class="sm">• CPU 单元测试补全</text>
+    <text x="42" y="195" class="sm">• EnvVar 校验与解析</text>
+    <text x="42" y="214" class="sm">• TileLang 双端算子</text>
+    <text x="42" y="233" class="sm">• 源码 TODO 与文档</text>
+    <rect x="42" y="250" width="132" height="44" rx="7" fill="#EFF6FF"/>
+    <text x="108" y="268" text-anchor="middle" class="code" fill="#1D4ED8">tests/unit/</text>
+    <text x="108" y="284" text-anchor="middle" class="code" fill="#1D4ED8">tilelang_ops/</text>
+  </g>
+
+  <!-- Step 2 -->
+  <g filter="url(#sh6)">
+    <rect x="206" y="88" width="156" height="222" rx="12" fill="#FFFFFF" stroke="#DDD6FE" stroke-width="2"/>
+    <circle cx="284" cy="116" r="18" fill="url(#s2)"/>
+    <text x="284" y="121" text-anchor="middle" class="num">02</text>
+    <text x="284" y="152" text-anchor="middle" class="ct">编写与红线自查</text>
+    <text x="218" y="176" class="sm">• 遵循严格类型标注</text>
+    <text x="218" y="195" class="sm">• 环境变量用 EnvVar</text>
+    <text x="218" y="214" class="sm">• 热路径严禁 sync</text>
+    <text x="218" y="233" class="sm">• 兼顾 GPU + NPU</text>
+    <rect x="218" y="250" width="132" height="44" rx="7" fill="#F5F3FF"/>
+    <text x="284" y="268" text-anchor="middle" class="code" fill="#6D28D9">forbid_cuda_sync</text>
+    <text x="284" y="284" text-anchor="middle" class="code" fill="#6D28D9">deepinfer/environ</text>
+  </g>
+
+  <!-- Step 3 -->
+  <g filter="url(#sh6)">
+    <rect x="382" y="88" width="156" height="222" rx="12" fill="#FFFFFF" stroke="#FBCFE8" stroke-width="2"/>
+    <circle cx="460" cy="116" r="18" fill="url(#s3)"/>
+    <text x="460" y="121" text-anchor="middle" class="num">03</text>
+    <text x="460" y="152" text-anchor="middle" class="ct">代码格式化检查</text>
+    <text x="394" y="176" class="sm">• Python: Ruff 0.15</text>
+    <text x="394" y="195" class="sm">  含 ANN &amp; TID251</text>
+    <text x="394" y="214" class="sm">• C++/CU/ASC:</text>
+    <text x="394" y="233" class="sm">  clang-format 22</text>
+    <rect x="394" y="250" width="132" height="44" rx="7" fill="#FDF2F8"/>
+    <text x="460" y="268" text-anchor="middle" class="code" fill="#BE185D">ruff check --fix</text>
+    <text x="460" y="284" text-anchor="middle" class="code" fill="#BE185D">format_csrc.sh</text>
+  </g>
+
+  <!-- Step 4 -->
+  <g filter="url(#sh6)">
+    <rect x="558" y="88" width="156" height="222" rx="12" fill="#FFFFFF" stroke="#FED7AA" stroke-width="2"/>
+    <circle cx="636" cy="116" r="18" fill="url(#s4)"/>
+    <text x="636" y="121" text-anchor="middle" class="num">04</text>
+    <text x="636" y="152" text-anchor="middle" class="ct">编译与更新存根</text>
+    <text x="570" y="176" class="sm">• 改 C++/pybind 后</text>
+    <text x="570" y="195" class="sm">  必重编 deepinfer._C</text>
+    <text x="570" y="214" class="sm">• 重新生成 .pyi 存根</text>
+    <text x="570" y="233" class="sm">• 保留 NPU eplb.pyi</text>
+    <rect x="570" y="250" width="132" height="44" rx="7" fill="#FFF7ED"/>
+    <text x="636" y="268" text-anchor="middle" class="code" fill="#C2410C">make build-nvidia</text>
+    <text x="636" y="284" text-anchor="middle" class="code" fill="#C2410C">make stubgen</text>
+  </g>
+
+  <!-- Step 5 -->
+  <g filter="url(#sh6)">
+    <rect x="734" y="88" width="156" height="222" rx="12" fill="#FFFFFF" stroke="#99F6E4" stroke-width="2"/>
+    <circle cx="812" cy="116" r="18" fill="url(#s5)"/>
+    <text x="812" y="121" text-anchor="middle" class="num">05</text>
+    <text x="812" y="152" text-anchor="middle" class="ct">分层测试与打标</text>
+    <text x="746" y="176" class="sm">• GPU CI: mark.ci</text>
+    <text x="746" y="195" class="sm">• NPU CI: mark.ci_npu</text>
+    <text x="746" y="214" class="sm">• 双端核心两标齐加</text>
+    <text x="746" y="233" class="sm">• PPL 回归绝不乱刷</text>
+    <rect x="746" y="250" width="132" height="44" rx="7" fill="#F0FDFA"/>
+    <text x="812" y="268" text-anchor="middle" class="code" fill="#0F766E">pytest -m ci</text>
+    <text x="812" y="284" text-anchor="middle" class="code" fill="#0F766E">pytest -m ci_npu</text>
+  </g>
+
+  <!-- Step 6 -->
+  <g filter="url(#sh6)">
+    <rect x="910" y="88" width="180" height="222" rx="12" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="2.5"/>
+    <circle cx="1000" cy="116" r="18" fill="url(#s6)"/>
+    <text x="1000" y="121" text-anchor="middle" class="num">06</text>
+    <text x="1000" y="152" text-anchor="middle" class="ct">规范提交 PR</text>
+    <text x="924" y="176" class="sm">• Conventional Commit</text>
+    <text x="924" y="195" class="sm">  fix(scope): / feat:</text>
+    <text x="924" y="214" class="sm">• 阐明不变量与多端影响</text>
+    <text x="924" y="233" class="sm">• 附带测试日志/复现</text>
+    <rect x="924" y="250" width="152" height="44" rx="7" fill="#ECFDF5"/>
+    <text x="1000" y="268" text-anchor="middle" class="code" fill="#047857">fix(sampler): ...</text>
+    <text x="1000" y="284" text-anchor="middle" class="code" fill="#047857">feat(examples): ...</text>
+  </g>
+
+  <!-- Bottom 4 Red Lines Alert Box -->
+  <g filter="url(#sh6)">
+    <rect x="30" y="334" width="1060" height="162" rx="14" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="2"/>
+  </g>
+  <rect x="46" y="348" width="1028" height="28" rx="7" fill="#FEF2F2"/>
+  <text x="60" y="367" class="warn">🚨 DeepInfer 贡献者必须牢记的 3 大核心工程铁律（踩雷必被 CI 或 Maintainer 打回！）</text>
+
+  <rect x="46" y="388" width="332" height="94" rx="10" fill="#FFF7ED" stroke="#FDBA74"/>
+  <text x="58" y="408" class="ct" font-size="12.5" fill="#C2410C">1. 热路径零同步铁律</text>
+  <text x="58" y="427" class="sm"><tspan class="code">execute_main_model / execute_sample</tspan></text>
+  <text x="58" y="444" class="sm">包裹在 <tspan class="code">forbid_cuda_sync()</tspan> 内，绝不</text>
+  <text x="58" y="461" class="sm">能写 <tspan class="code">.item()</tspan> / <tspan class="code">.cpu()</tspan>；合法同步加 <tspan class="code">@allow</tspan></text>
+
+  <rect x="394" y="388" width="332" height="94" rx="10" fill="#EFF6FF" stroke="#93C5FD"/>
+  <text x="406" y="408" class="ct" font-size="12.5" fill="#1D4ED8">2. Import 阶段零 CUDA/ACL 初始化</text>
+  <text x="406" y="427" class="sm"><tspan class="code">deepinfer/__init__.py</tspan> 严禁提前 import</text>
+  <text x="406" y="444" class="sm"><tspan class="code">torch</tspan>，保证 worker fork 与多卡可见性设置</text>
+  <text x="406" y="461" class="sm">之前不触发驱动上下文绑定！</text>
+
+  <rect x="742" y="388" width="332" height="94" rx="10" fill="#ECFDF5" stroke="#6EE7B7"/>
+  <text x="754" y="408" class="ct" font-size="12.5" fill="#047857">3. 双端对齐 + 局部错误隔离</text>
+  <text x="754" y="427" class="sm">TileLang 算子尽量同步维护 <tspan class="code">cuda/</tspan> &amp; <tspan class="code">asc/</tspan></text>
+  <text x="754" y="444" class="sm">结构化输出等单请求失败必须走 <tspan class="code">so_status=-1</tspan></text>
+  <text x="754" y="461" class="sm">绝不能在 CP Rank 0 抛异常导致 NCCL 死锁！</text>
+</svg>

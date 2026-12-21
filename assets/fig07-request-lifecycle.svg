@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 550" width="1120" height="550">
+  <defs>
+    <linearGradient id="bg7" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#EFF6FF"/>
+    </linearGradient>
+    <linearGradient id="bBlue" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#3B82F6"/><stop offset="100%" stop-color="#1D4ED8"/></linearGradient>
+    <linearGradient id="bIndigo" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#6366F1"/><stop offset="100%" stop-color="#4338CA"/></linearGradient>
+    <linearGradient id="bPurple" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#8B5CF6"/><stop offset="100%" stop-color="#6D28D9"/></linearGradient>
+    <linearGradient id="bTeal" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#14B8A6"/><stop offset="100%" stop-color="#0F766E"/></linearGradient>
+    <linearGradient id="bOrange" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#F97316"/><stop offset="100%" stop-color="#EA580C"/></linearGradient>
+    <filter id="sh7" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#0F172A" flood-opacity="0.09"/>
+    </filter>
+    <marker id="arr7" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arr7Blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+  </defs>
+
+  <style>
+    .h1 { font-family: 'PingFang SC', 'Microsoft YaHei', 'Inter', sans-serif; font-size: 22px; font-weight: 800; fill: #0F172A; }
+    .sub { font-family: 'PingFang SC', 'Microsoft YaHei', 'Inter', sans-serif; font-size: 13px; fill: #475569; }
+    .hdr { font-family: 'PingFang SC', 'Microsoft YaHei', 'Inter', sans-serif; font-size: 13.5px; font-weight: 800; fill: #FFFFFF; }
+    .lbl { font-family: 'PingFang SC', 'Microsoft YaHei', 'Inter', sans-serif; font-size: 12px; font-weight: 700; fill: #0F172A; }
+    .sm { font-family: 'PingFang SC', 'Microsoft YaHei', 'Inter', sans-serif; font-size: 11px; fill: #475569; }
+    .w { font-family: 'Inter', 'PingFang SC', sans-serif; font-size: 11px; font-weight: 700; fill: #FFFFFF; }
+    .code { font-family: 'SFMono-Regular', 'Menlo', monospace; font-size: 10.5px; font-weight: 600; fill: #1E293B; }
+  </style>
+
+  <rect width="1120" height="550" rx="18" fill="url(#bg7)"/>
+  <text x="560" y="38" text-anchor="middle" class="h1">请求的一生：从 LLM.generate() 到无锁 ShmBroadcast 广播</text>
+  <text x="560" y="60" text-anchor="middle" class="sub">Python 编排层 + C++20 调度核心 + POSIX 无锁共享内存环 + 打包单次 NCCL 广播</text>
+
+  <!-- TOP FLOW: 5 Boxes -->
+  <line x1="210" y1="168" x2="236" y2="168" stroke="#475569" stroke-width="2.5" marker-end="url(#arr7)"/>
+  <line x1="422" y1="168" x2="448" y2="168" stroke="#475569" stroke-width="2.5" marker-end="url(#arr7)"/>
+  <line x1="654" y1="168" x2="680" y2="168" stroke="#475569" stroke-width="2.5" marker-end="url(#arr7)"/>
+  <line x1="874" y1="168" x2="900" y2="168" stroke="#475569" stroke-width="2.5" marker-end="url(#arr7)"/>
+
+  <!-- Box 1: LLM -->
+  <g filter="url(#sh7)">
+    <rect x="28" y="84" width="182" height="168" rx="12" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="2"/>
+    <rect x="28" y="84" width="182" height="30" rx="12" fill="url(#bBlue)"/>
+    <rect x="28" y="102" width="182" height="12" fill="url(#bBlue)"/>
+    <text x="119" y="104" text-anchor="middle" class="hdr">① LLM Entrypoint</text>
+    <text x="40" y="136" class="sm">• <tspan class="code">llm.generate()</tspan></text>
+    <text x="40" y="156" class="sm">• 分词转 <tspan class="code">np.int32</tspan></text>
+    <text x="40" y="176" class="sm">• 循环驱动 <tspan class="code">step()</tspan></text>
+    <text x="40" y="196" class="sm">• 结束 <tspan class="code">flush_inflight</tspan></text>
+    <text x="40" y="216" class="sm">• 必调 <tspan class="code">clone()</tspan> 拷出结果</text>
+    <text x="40" y="236" class="sm">  (池指针下步即复用!)</text>
+  </g>
+
+  <!-- Box 2: LLMEngine -->
+  <g filter="url(#sh7)">
+    <rect x="240" y="84" width="182" height="168" rx="12" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="2"/>
+    <rect x="240" y="84" width="182" height="30" rx="12" fill="url(#bIndigo)"/>
+    <rect x="240" y="102" width="182" height="12" fill="url(#bIndigo)"/>
+    <text x="331" y="104" text-anchor="middle" class="hdr">② LLMEngine</text>
+    <text x="252" y="136" class="sm">• Engram 压缩词表编码</text>
+    <text x="252" y="156" class="sm">• 异步 <tspan class="code">SOMatcher</tspan> 编译</text>
+    <text x="252" y="176" class="sm">• 多模态进程池预解码</text>
+    <text x="252" y="196" class="sm">• 触发 COW 块拷贝</text>
+    <text x="252" y="216" class="sm">• <tspan class="code">DeferredRelease</tspan></text>
+    <text x="252" y="236" class="sm">  延迟释放元数据与块</text>
+  </g>
+
+  <!-- Box 3: C++ Scheduler -->
+  <g filter="url(#sh7)">
+    <rect x="452" y="84" width="202" height="168" rx="12" fill="#FFFFFF" stroke="#DDD6FE" stroke-width="2"/>
+    <rect x="452" y="84" width="202" height="30" rx="12" fill="url(#bPurple)"/>
+    <rect x="452" y="102" width="202" height="12" fill="url(#bPurple)"/>
+    <text x="553" y="104" text-anchor="middle" class="hdr">③ C++ Scheduler</text>
+    <text x="464" y="136" class="sm">• 4 队列：<tspan class="code">waiting / prompted</tspan></text>
+    <text x="464" y="154" class="sm">  <tspan class="code">running / _prefill_inflight</tspan></text>
+    <text x="464" y="175" class="sm">• 两轮 DP 步型投票 (70/100步)</text>
+    <text x="464" y="195" class="sm">• 释放 GIL + 顺序双锁防死锁</text>
+    <text x="464" y="215" class="sm">• <tspan class="code">SequenceMetadataPool</tspan></text>
+    <text x="464" y="235" class="sm">  placement-new 零堆分配</text>
+  </g>
+
+  <!-- Box 4: Worker + ModelRunner -->
+  <g filter="url(#sh7)">
+    <rect x="684" y="84" width="190" height="168" rx="12" fill="#FFFFFF" stroke="#99F6E4" stroke-width="2"/>
+    <rect x="684" y="84" width="190" height="30" rx="12" fill="url(#bTeal)"/>
+    <rect x="684" y="102" width="190" height="12" fill="url(#bTeal)"/>
+    <text x="779" y="104" text-anchor="middle" class="hdr">④ Worker &amp; Runner</text>
+    <text x="696" y="136" class="sm">• Driver 执行 4 阶段 ZOS</text>
+    <text x="696" y="156" class="sm">• Followers 自旋 RPC 环</text>
+    <text x="696" y="176" class="sm">• <tspan class="code">h2d_batch()</tspan> 256B 打包</text>
+    <text x="696" y="196" class="sm">• 三合一图重放 + 采样</text>
+    <text x="696" y="216" class="sm">• 禁用自动 GC，定期手动</text>
+    <text x="696" y="236" class="sm">  <tspan class="code">maybe_gc_collect()</tspan></text>
+  </g>
+
+  <!-- Box 5: Output Pool -->
+  <g filter="url(#sh7)">
+    <rect x="904" y="84" width="188" height="168" rx="12" fill="#FFFFFF" stroke="#FED7AA" stroke-width="2"/>
+    <rect x="904" y="84" width="188" height="30" rx="12" fill="url(#bOrange)"/>
+    <rect x="904" y="102" width="188" height="12" fill="url(#bOrange)"/>
+    <text x="998" y="104" text-anchor="middle" class="hdr">⑤ Output &amp; Stats</text>
+    <text x="916" y="136" class="sm">• <tspan class="code">RequestOutputPool</tspan></text>
+    <text x="916" y="156" class="sm">  定长 10,000 对象池</text>
+    <text x="916" y="176" class="sm">• <tspan class="code">FlopsEstimator</tspan> 算 MFU</text>
+    <text x="916" y="196" class="sm">• 更新 <tspan class="code">MTPVarlen</tspan> 耗时</text>
+    <text x="916" y="216" class="sm">• 下轮 <tspan class="code">pre_sampler_sync</tspan></text>
+    <text x="916" y="236" class="sm">  自动回收池槽位</text>
+  </g>
+
+  <!-- BOTTOM PANEL: Zoomed-in ShmBroadcast & Packed Tensor Broadcast -->
+  <g filter="url(#sh7)">
+    <rect x="28" y="276" width="1064" height="248" rx="14" fill="#FFFFFF" stroke="#93C5FD" stroke-width="2"/>
+  </g>
+  <rect x="46" y="290" width="1028" height="28" rx="7" fill="#EFF6FF"/>
+  <text x="60" y="309" class="lbl" fill="#1D4ED8">🔬 放大镜：CP 多卡超低延迟双平面分发（控制面无锁 POSIX ShmBroadcast + 数据面单次打包 NCCL Broadcast）</text>
+
+  <!-- Left: ShmBroadcast Memory Layout -->
+  <rect x="46" y="332" width="602" height="174" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="62" y="354" class="lbl" fill="#0F172A">控制面：csrc/shm_broadcast.cpp — 单写多读 (SPMC) 无锁环形缓冲 (/dev/shm, 8 MiB)</text>
+
+  <!-- Memory Buffer visual -->
+  <rect x="62" y="368" width="346" height="46" rx="7" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/>
+  <rect x="66" y="372" width="110" height="38" rx="5" fill="#3B82F6"/>
+  <text x="121" y="395" text-anchor="middle" class="w">Chunk 0 (≤buf/2)</text>
+  <rect x="180" y="372" width="120" height="38" rx="5" fill="#60A5FA"/>
+  <text x="240" y="395" text-anchor="middle" class="w">Chunk 1 (位掩码回绕)</text>
+  <text x="352" y="395" text-anchor="middle" class="sm">Free</text>
+
+  <!-- Atomic heads array -->
+  <rect x="414" y="368" width="218" height="46" rx="7" fill="#FEF3C7" stroke="#F59E0B" stroke-width="2"/>
+  <rect x="418" y="372" width="66" height="38" rx="5" fill="#D97706"/>
+  <text x="451" y="390" text-anchor="middle" class="w" font-size="10">head[0]</text>
+  <text x="451" y="403" text-anchor="middle" class="w" font-size="9">Writer</text>
+  <rect x="488" y="372" width="66" height="38" rx="5" fill="#10B981"/>
+  <text x="521" y="390" text-anchor="middle" class="w" font-size="10">head[1]</text>
+  <text x="521" y="403" text-anchor="middle" class="w" font-size="9">Reader1</text>
+  <rect x="558" y="372" width="70" height="38" rx="5" fill="#14B8A6"/>
+  <text x="593" y="390" text-anchor="middle" class="w" font-size="10">head[k]</text>
+  <text x="593" y="403" text-anchor="middle" class="w" font-size="9">Reader k</text>
+
+  <text x="62" y="436" class="sm">• <tspan font-weight="700" fill="#1D4ED8">前向通知</tspan>：Writer memcpy 后 <tspan class="code">head[0].store(release)</tspan> → Readers 自旋 <tspan class="code">cpu_relax()</tspan> + <tspan class="code">acquire</tspan></text>
+  <text x="62" y="455" class="sm">• <tspan font-weight="700" fill="#047857">反向背压</tspan>：Readers 更新 <tspan class="code">head[rank].store(release)</tspan> → Writer 检查最慢读指针防覆盖</text>
+  <text x="62" y="474" class="sm">• <tspan font-weight="700" fill="#B45309">防泄漏</tspan>：全员 mmap 附着 + barrier 后立即 <tspan class="code">shm_unlink</tspan>，即使 <tspan class="code">SIGKILL</tspan> 内核也自动回收内存</text>
+  <text x="62" y="493" class="sm">• 跨节点 CP 自动回退 Gloo；Slave 进程设 <tspan class="code">PR_SET_PDEATHSIG=SIGKILL</tspan> 杜绝僵尸进程</text>
+
+  <!-- Right: Packed Tensor Broadcast -->
+  <rect x="664" y="332" width="410" height="174" rx="10" fill="#F0FDF4" stroke="#34D399" stroke-width="1.5"/>
+  <text x="680" y="354" class="lbl" fill="#047857">数据面：单次打包零拷贝张量广播 (copy_streams + NCCL)</text>
+
+  <rect x="680" y="368" width="378" height="44" rx="7" fill="#10B981"/>
+  <text x="869" y="387" text-anchor="middle" class="w">copy_streams.h2d_batch(): 所有小张量 (≤64KiB) 合并 DMA</text>
+  <text x="869" y="403" text-anchor="middle" class="w" font-size="10">按 256B 对齐排进同一块连续 Device Storage！</text>
+
+  <text x="680" y="436" class="sm">• <tspan class="code">_try_pack_shared_storage()</tspan> 检测到公共显存块，</text>
+  <text x="680" y="454" class="sm">  只需 <tspan font-weight="700" fill="#047857">1 次 uint8 dist.broadcast</tspan> 即可送完所有元数据张量！</text>
+  <text x="680" y="474" class="sm">• CUDA Graph Decode 模式更省：只传 5 个标量，</text>
+  <text x="680" y="492" class="sm">  Follower 直接重放对应 <tspan class="code">graph_size</tspan> 桶！</text>
+</svg>
